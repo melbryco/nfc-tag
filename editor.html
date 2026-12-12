@@ -703,10 +703,12 @@ code{font:12px ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padd
       fr.onerror = () => reject(new Error("Couldn't read that file."));
       fr.onload = () => {
         const url = fr.result;
-        if (file.type === "image/svg+xml" || file.type === "image/gif" || file.size < 150 * 1024) return resolve(url);
+        if (file.type === "image/svg+xml" || file.type === "image/gif") return resolve(url);
         const img = new Image();
         img.onerror = () => reject(new Error("Couldn't open that image."));
         img.onload = () => {
+          // small files that are already small enough on screen are kept as they are; anything bigger is shrunk
+          if (file.size < 150 * 1024 && Math.max(img.naturalWidth, img.naturalHeight) <= maxSide) return resolve(url);
           const s = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
           const c = document.createElement("canvas");
           c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
@@ -805,7 +807,7 @@ code{font:12px ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padd
     $("footer-ctl").replaceChildren(
       ctl("Show the link at the bottom of the finder's page", cfg.footer, "show", { type: "check", rerender: true }),
       cfg.footer.show ? ctl("Link text", cfg.footer, "text") : null,
-      h("p", { class: "help", text: "It links back to the owner form so finders can make their own tag." }));
+      h("p", { class: "help", text: "It opens the owner form with this tag's details already filled in, ready to change and write to a new tag." }));
     const hp = cfg.help;
     $("help-ctl").replaceChildren(...(!hp ? [h("p", { class: "help", style: "margin:0", text: "This index.html is an older version without a help footer. Open the latest index.html to add one." })] : [
       h("p", { class: "help", style: "margin:0", text: "A link at the very bottom of the page, for example to your Instagram, so people can ask you for help." }),
