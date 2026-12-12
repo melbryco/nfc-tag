@@ -63,7 +63,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chip{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line)}
 .chip.fit{color:var(--ok);border-color:var(--ok)}
-.chip.nofit{color:var(--bad);border-color:var(--line);opacity:.75;text-decoration:line-through}
+.chip.nofit{color:var(--bad);border-color:var(--bad)}
 .status{margin-top:10px;font-size:14px;min-height:1.5em}
 .err{color:var(--bad)}
 details summary{cursor:pointer;font-weight:600}
@@ -105,8 +105,9 @@ details summary{cursor:pointer;font-weight:600}
   <div class="card">
     <p class="label">Your tag link</p>
     <div id="url" class="url muted">Fill in the form to generate a link.</div>
-    <p class="small muted" style="margin:10px 0 0"><span id="bytes">0</span> bytes on the tag · fits:</p>
     <div class="chips" id="chips"></div>
+    <p class="small muted" style="margin:8px 0 0"><span id="bytes">0</span> of <span id="cap">144</span> bytes used</p>
+    <div class="note warn hidden" id="fit-warn" role="alert"><span aria-hidden="true">⚠️</span><span>This is too long for an NTAG213 tag. Please shorten some of your answers (long health notes or names use the most space) until it says it fits.</span></div>
     <div class="btns">
       <button class="btn primary" id="copy" disabled>Copy link</button>
       <button class="btn" id="preview" disabled>Preview</button>
@@ -180,7 +181,8 @@ details summary{cursor:pointer;font-weight:600}
     ]
   };
 
-  const CHIPS = [["NTAG213", 144], ["NTAG215", 504], ["NTAG216", 888]];
+  // the tag chip the link has to fit on
+  const CHIP = ["NTAG213", 144];
   const FONTS = {
     system: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',
     rounded: 'ui-rounded,"SF Pro Rounded","Nunito","Varela Round","Arial Rounded MT Bold",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif',
@@ -614,14 +616,11 @@ details summary{cursor:pointer;font-weight:600}
     ["copy", "preview", "write"].forEach(id => $(id).disabled = false);
   }
   function renderChips(n) {
-    const c = $("chips"); c.replaceChildren();
-    CHIPS.forEach(([name, cap]) => {
-      const s = el("span", "chip " + (n === 0 || n <= cap ? "fit" : "nofit"), name);
-      s.title = `${cap} bytes`;
-      c.append(s);
-    });
-    const tooBig = n > CHIPS[CHIPS.length - 1][1];
-    setStatus(tooBig ? "Too long for any NTAG chip, so shorten some of the longer answers." : "", tooBig);
+    const [name, cap] = CHIP, fits = n <= cap;
+    $("cap").textContent = cap;
+    $("chips").replaceChildren(el("span", "chip " + (fits ? "fit" : "nofit"), fits ? `✓ Fits ${name}` : `✗ Too long for ${name}`));
+    $("fit-warn").classList.toggle("hidden", fits);
+    setStatus("");
   }
   function setStatus(msg, isErr) { const s = $("status"); s.textContent = msg; s.classList.toggle("err", !!isErr); }
 
