@@ -291,6 +291,7 @@ code{font:12px ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padd
   const INPUT_NAME = Object.fromEntries(INPUTS);
   const ALIGN = [["left", "Left"], ["center", "Centre"], ["right", "Right"]];
   const PRESETS = {
+    melbry: { name: "MelBry.co", light: { bg: "#ffd699", bg2: "#ffd699", card: "#fff7ea", ink: "#5a2323", muted: "#7a4a3a", line: "#5a2323", accent: "#f7a23b", accentInk: "#5a2323", soft: "#ffffff", warnBg: "#ffefb0", warnLine: "#5a2323" }, dark: { bg: "#1c1917", bg2: "#2a211c", card: "#262220", ink: "#f3ece6", muted: "#a89c93", line: "#3a3431", accent: "#ee7a4f", accentInk: "#1c1917", soft: "#332b27", warnBg: "#3a2a20", warnLine: "#6b4430" } },
     warm: { name: "Warm", light: { bg: "#f6f1ea", bg2: "#efe4d6", card: "#fffdf9", ink: "#2b2420", muted: "#7a6e66", line: "#e7ddd2", accent: "#d9653b", accentInk: "#ffffff", soft: "#f3e7dc", warnBg: "#fff1e6", warnLine: "#f2c3a3" }, dark: { bg: "#1c1917", bg2: "#2a211c", card: "#262220", ink: "#f3ece6", muted: "#a89c93", line: "#3a3431", accent: "#ee7a4f", accentInk: "#1c1917", soft: "#332b27", warnBg: "#3a2a20", warnLine: "#6b4430" } },
     ocean: { name: "Ocean", light: { bg: "#eef4f8", bg2: "#dceaf3", card: "#ffffff", ink: "#16232e", muted: "#5d7080", line: "#d6e2ea", accent: "#1f6fb2", accentInk: "#ffffff", soft: "#e3eef6", warnBg: "#fff4e5", warnLine: "#f1cf9b" }, dark: { bg: "#0f1820", bg2: "#132433", card: "#17232e", ink: "#e6eef4", muted: "#93a6b5", line: "#2a3a47", accent: "#5aa9ea", accentInk: "#0f1820", soft: "#1e2e3b", warnBg: "#33291b", warnLine: "#6a5230" } },
     forest: { name: "Forest", light: { bg: "#f0f4ee", bg2: "#e0eadb", card: "#ffffff", ink: "#1f2a1e", muted: "#64705f", line: "#dbe3d6", accent: "#3f7d4f", accentInk: "#ffffff", soft: "#e5ede1", warnBg: "#fdf1e4", warnLine: "#ecc9a0" }, dark: { bg: "#131913", bg2: "#1a261b", card: "#1b231b", ink: "#e7efe5", muted: "#9aa996", line: "#2e3a2d", accent: "#78c08a", accentInk: "#131913", soft: "#243024", warnBg: "#352a1d", warnLine: "#6b5232" } },
@@ -792,7 +793,7 @@ code{font:12px ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padd
     $("bg-ctl").replaceChildren(...bgKids);
 
     $("type-ctl").replaceChildren(
-      ctl("Font", t, "font", { type: "select", options: [["system", "Standard"], ["rounded", "Rounded"], ["serif", "Classic serif"], ["playful", "Playful"], ["mono", "Typewriter"]] }),
+      ctl("Font", t, "font", { type: "select", options: [["melbry", "MelBry.co"], ["system", "Standard"], ["rounded", "Rounded"], ["serif", "Classic serif"], ["playful", "Playful"], ["mono", "Typewriter"]] }),
       ctl("Corner roundness", t, "radius", { type: "range", min: 0, max: 32, step: 1, unit: "px" }));
   }
   function renderForms() {
