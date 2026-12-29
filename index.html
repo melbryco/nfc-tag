@@ -268,9 +268,9 @@ details summary{cursor:pointer;font-family:var(--head);font-weight:var(--head-w)
     if (t.autoDark) css += `@media (prefers-color-scheme:dark){${dark}}`;
     const radius = Math.max(0, Math.min(32, +t.radius || 0));
     css += `:root{--radius:${radius}px;--font:${FONTS[t.font] || FONTS.system}}`;
-    // MelBry.co lettering: chunky headings, and big titles in the accent colour with a solid shadow
+    // MelBry.co lettering: chunky headings, the owner form's title in the accent colour with a solid shadow, and the finder's big heading in plain black so it reads at a glance
     css += t.font === "melbry"
-      ? `.title,.h-xl{color:var(--accent);text-shadow:3px 3px 0 var(--ink);letter-spacing:1px}`
+      ? `.title{color:var(--accent);text-shadow:3px 3px 0 var(--ink);letter-spacing:1px}.h-xl{color:#000;letter-spacing:1px}`
       : `:root{--head:var(--font);--head-w:800}`;
     const bg = t.background || {};
     if (bg.type === "gradient") {
