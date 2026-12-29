@@ -4,6 +4,7 @@ NFC pet tag html app to copy the link into nfc pet tags. Live at https://tag.mel
 ## Files
 
 - `index.html`: the whole tag page. Opened without a link it shows the owner form; opened from a tag it shows the finder's page.
+- `setup.html`: the setup guide at tag.melbry.co/setup. The QR code printed on the Taggies packaging opens it, so keep that address working.
 - `CNAME`: the page's web address, for GitHub Pages.
 
 ## Changing the page
