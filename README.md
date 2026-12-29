@@ -12,5 +12,5 @@ The colours, text and inputs are in the `tag-config` block in `index.html`. The 
 
 Two things would break tags already written, so never change them:
 
-- **Slots.** Each input has a permanent `slot` number. Adding, removing or reordering inputs is safe, but never renumber a slot or give an old number to a new input. Slots 4, 7 and 8 belonged to the removed vet clinic inputs and stay reserved. New inputs start from `nextSlot`.
+- **Slots.** Each input has a permanent `slot` number. Adding, removing or reordering inputs is safe, but never renumber a slot or give an old number to a new input. Slots 4, 7 and 8 belonged to the removed vet clinic inputs and stay reserved. Slot 9 is blood type. New inputs start from `nextSlot`.
 - **The address.** Tags hold the page's full web address, so it has to stay at tag.melbry.co.
